@@ -1,0 +1,5 @@
+__pycache__/
+instance/
+flask_output.log
+*.pyc
+.env

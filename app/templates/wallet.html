@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>My Wallet</h1>
+    <h2>Energy Balance: {{ "%.2f"|format(current_user.energy_balance) }} kWh</h2>
+    <h2>Cashback: ${{ "%.2f"|format(current_user.cashback) }}</h2>
+    <h2>Points: {{ current_user.points }}</h2>
+{% endblock %}

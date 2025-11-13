@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Energy Marketplace</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Producer</th>
+                <th>Amount (kWh)</th>
+                <th>Price per kWh</th>
+                <th>Total Price</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for offer, producer in offers %}
+            <tr>
+                <td>{{ producer.username }}</td>
+                <td>{{ offer.amount_kwh }}</td>
+                <td>{{ offer.price_per_kwh }}</td>
+                <td>{{ "%.2f"|format(offer.amount_kwh * offer.price_per_kwh) }}</td>
+                <td>
+                    {% if current_user.user_type == 'consumer' %}
+                    <form action="{{ url_for('buy_offer', offer_id=offer.id) }}" method="post">
+                        <input type="submit" value="Buy">
+                    </form>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

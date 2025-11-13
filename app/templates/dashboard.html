@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Producer Dashboard</h1>
+    <h2>Total Earnings: ${{ "%.2f"|format(total_earnings) }}</h2>
+
+    <h3>My Offers</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Amount (kWh)</th>
+                <th>Price per kWh</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for offer in offers %}
+            <tr>
+                <td>{{ offer.amount_kwh }}</td>
+                <td>{{ offer.price_per_kwh }}</td>
+                <td>{{ offer.status }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <p><a href="{{ url_for('create_offer') }}">Create New Offer</a></p>
+{% endblock %}

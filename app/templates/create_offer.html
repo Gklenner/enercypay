@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Create Energy Offer</h1>
+    <form action="" method="post">
+        {{ form.hidden_tag() }}
+        <p>
+            {{ form.amount_kwh.label }}<br>
+            {{ form.amount_kwh(size=32) }}<br>
+            {% for error in form.amount_kwh.errors %}
+            <span style="color: red;">[{{ error }}]</span>
+            {% endfor %}
+        </p>
+        <p>
+            {{ form.price_per_kwh.label }}<br>
+            {{ form.price_per_kwh(size=32) }}<br>
+            {% for error in form.price_per_kwh.errors %}
+            <span style="color: red;">[{{ error }}]</span>
+            {% endfor %}
+        </p>
+        <p>{{ form.submit() }}</p>
+    </form>
+{% endblock %}
